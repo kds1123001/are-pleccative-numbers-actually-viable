@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "are-pleccative-numbers-actually-viable"
+version = "0.1.0"
+description = "Computational verification and spectral flow visualization for pleccative numbers (R + R*psi, psi^2 = 1 - psi)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "kds1123001", email = "kds112301@gmail.com" }
+]
+keywords = ["abstract-algebra", "pleccative-numbers", "spectral-flow", "zero-divisors", "fortran"]
+dependencies = [
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kds1123001/are-pleccative-numbers-actually-viable"
+Repository = "https://github.com/kds1123001/are-pleccative-numbers-actually-viable"
+
+[tool.setuptools]
+py-modules = []
