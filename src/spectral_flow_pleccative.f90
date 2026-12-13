@@ -50,10 +50,10 @@ program spectral_flow_pleccative
     integer :: i, unit_csv, ios
     real(dp) :: dt, t, a, b, eig_max, eig_min, det_L, dist_zd
 
-    open(newunit=unit_csv, file="spectral_flow.csv", status="replace", &
+    open(newunit=unit_csv, file="output/spectral_flow.csv", status="replace", &
          action="write", iostat=ios)
     if (ios /= 0) then
-        error stop "Failed to open spectral_flow.csv for writing."
+        error stop "Failed to open output/spectral_flow.csv for writing."
     end if
 
     write(unit_csv, '(A)') "step,t,a,b,eig_max,eig_min,det_L,dist_zd"
@@ -83,7 +83,7 @@ program spectral_flow_pleccative
     close(unit_csv)
 
     print '(A)', "--------------------------------------------------------------------------"
-    print '(A, I0, A)', "  Exported ", n_steps + 1, " trajectory points to spectral_flow.csv."
+    print '(A, I0, A)', "  Exported ", n_steps + 1, " trajectory points to output/spectral_flow.csv."
     print '(A)', "=========================================================================="
 
 end program spectral_flow_pleccative
