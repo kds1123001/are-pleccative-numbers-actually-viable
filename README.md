@@ -135,7 +135,3 @@ python3 scripts/plot_spectral_flow.py
 * **Spectral & Zero-Divisor Plot:** `output/spectral_flow_plot.png`
 python3 scripts/plot_spectral_flow.py
 ```
-
-### Step 5: View the Generated Outputs
-* **Trajectory Data:** `output/spectral_flow.csv`
-* **Spectral & Zero-Divisor Plot:** `output/spectral_flow_plot.png`
