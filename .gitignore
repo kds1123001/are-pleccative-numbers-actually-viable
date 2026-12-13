@@ -1,0 +1,21 @@
+# Compiled Fortran binaries and module files
+*.exe
+*.o
+*.mod
+*.out
+
+# Generated simulation outputs and plots
+output/
+*.csv
+*.png
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
