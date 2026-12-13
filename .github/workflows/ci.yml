@@ -1,0 +1,51 @@
+name: Pleccative Verification & Spectral Flow CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-and-plot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install gfortran and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran
+          python3 -m pip install --upgrade pip
+          python3 -m pip install numpy matplotlib
+
+      - name: Prepare output directory
+        run: mkdir -p output
+
+      - name: Compile and run algebraic axiom verification
+        run: |
+          gfortran -O2 -std=f2008 src/verify_pleccative.f90 -o output/verify_pleccative
+          ./output/verify_pleccative
+
+      - name: Compile and run spectral flow simulation
+        run: |
+          gfortran -O2 -std=f2008 src/spectral_flow_pleccative.f90 -o output/spectral_flow
+          ./output/spectral_flow
+
+      - name: Generate and verify spectral flow plot
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python3 scripts/plot_spectral_flow.py
+          test -f output/spectral_flow.csv
+          test -f output/spectral_flow_plot.png
+
+      - name: Upload simulation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pleccative-spectral-outputs
+          path: |
+            output/spectral_flow.csv
+            output/spectral_flow_plot.png
