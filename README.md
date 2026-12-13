@@ -3,6 +3,7 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](./main_research_paper.pdf)
 [![Field](https://img.shields.io/badge/Math-Abstract%20Algebra-blue.svg)](#overview)
 [![Status](https://img.shields.io/badge/Status-Active%20Research-brightgreen.svg)](#repository-contents)
+[![CI](https://github.com/kds1123001/are-pleccative-numbers-actually-viable/actions/workflows/ci.yml/badge.svg)](https://github.com/kds1123001/are-pleccative-numbers-actually-viable/actions/workflows/ci.yml)
 
 An investigation into the algebraic structure, coordinate geometry, and spectral theory of **pleccative numbers** ($\mathbb{P} = \mathbb{R} \oplus \mathbb{R}\psi$, where $\psi^2 = 1 - \psi$).
 
