@@ -78,17 +78,13 @@ are-pleccative-numbers-actually-viable/
 
 ### Prerequisites
 * **Fortran Compiler:** `gfortran` (GCC 9+ supporting Fortran 2008)
-* **Python 3:** `python` (3.9+) with `numpy` and `matplotlib`
+* **Python 3:** `python` (3.9+)
 
-Install the Python dependencies:
-```bash
-pip install numpy matplotlib
-```
-
-### Step 1: Clone the Repository
+### Step 1: Clone the Repository & Install Python Dependencies
 ```bash
 git clone [https://github.com/kds1123001/are-pleccative-numbers-actually-viable.git](https://github.com/kds1123001/are-pleccative-numbers-actually-viable.git)
 cd are-pleccative-numbers-actually-viable
+pip install .
 ```
 
 ### Step 2: Create the Output Directory
@@ -131,6 +127,12 @@ python scripts\plot_spectral_flow.py
 ```bash
 gfortran -O2 -std=f2008 src/spectral_flow_pleccative.f90 -o output/spectral_flow
 ./output/spectral_flow
+python3 scripts/plot_spectral_flow.py
+```
+
+### Step 5: View the Generated Outputs
+* **Trajectory Data:** `output/spectral_flow.csv`
+* **Spectral & Zero-Divisor Plot:** `output/spectral_flow_plot.png`
 python3 scripts/plot_spectral_flow.py
 ```
 
