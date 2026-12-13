@@ -73,3 +73,67 @@ are-pleccative-numbers-actually-viable/
 * [`src/verify_pleccative.f90`](./src/verify_pleccative.f90) — Standalone Fortran 2008 verification of $\mathbb{P}$'s ring axioms, left-regular matrix homomorphism, zero divisors, and generator spectrum.
 * [`src/spectral_flow_pleccative.f90`](./src/spectral_flow_pleccative.f90) — Parameterized trajectory solver computing $\mathrm{Spec}(L(\gamma(t)))$, $\det(L(\gamma(t)))$, and exact Euclidean distance to the zero-divisor cone.
 * [`scripts/plot_spectral_flow.py`](./scripts/plot_spectral_flow.py) — Matplotlib visualization script generating multi-panel phase-plane, eigenvalue flow, and zero-divisor distance plots from `output/spectral_flow.csv`.
+
+## Tutorial: How to Run Locally
+
+### Prerequisites
+* **Fortran Compiler:** `gfortran` (GCC 9+ supporting Fortran 2008)
+* **Python 3:** `python` (3.9+) with `numpy` and `matplotlib`
+
+Install the Python dependencies:
+```bash
+pip install numpy matplotlib
+```
+
+### Step 1: Clone the Repository
+```bash
+git clone [https://github.com/kds1123001/are-pleccative-numbers-actually-viable.git](https://github.com/kds1123001/are-pleccative-numbers-actually-viable.git)
+cd are-pleccative-numbers-actually-viable
+```
+
+### Step 2: Create the Output Directory
+**Windows (`cmd`):**
+```cmd
+if not exist output mkdir output
+```
+
+**Linux / macOS:**
+```bash
+mkdir -p output
+```
+
+### Step 3: Run the Algebraic Axiom Verification
+Compiles and runs `src/verify_pleccative.f90` to verify the folding law $\psi^2 + \psi - 1 = 0$, associativity, the left-regular matrix homomorphism, zero-divisor determinants, and generator eigenvalues.
+
+**Windows (`cmd`):**
+```cmd
+gfortran -O2 -std=f2008 src\verify_pleccative.f90 -o output\verify_pleccative.exe
+output\verify_pleccative.exe
+```
+
+**Linux / macOS:**
+```bash
+gfortran -O2 -std=f2008 src/verify_pleccative.f90 -o output/verify_pleccative
+./output/verify_pleccative
+```
+
+### Step 4: Run the Spectral Flow Simulation & Generate Plots
+Compiles and runs `src/spectral_flow_pleccative.f90` to export trajectory data to `output/spectral_flow.csv`, then runs `scripts/plot_spectral_flow.py` to generate `output/spectral_flow_plot.png`.
+
+**Windows (`cmd`):**
+```cmd
+gfortran -O2 -std=f2008 src\spectral_flow_pleccative.f90 -o output\spectral_flow.exe
+output\spectral_flow.exe
+python scripts\plot_spectral_flow.py
+```
+
+**Linux / macOS:**
+```bash
+gfortran -O2 -std=f2008 src/spectral_flow_pleccative.f90 -o output/spectral_flow
+./output/spectral_flow
+python3 scripts/plot_spectral_flow.py
+```
+
+### Step 5: View the Generated Outputs
+* **Trajectory Data:** `output/spectral_flow.csv`
+* **Spectral & Zero-Divisor Plot:** `output/spectral_flow_plot.png`
